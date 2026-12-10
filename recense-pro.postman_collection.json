@@ -1,0 +1,239 @@
+{
+  "info": {
+    "name": "Recense Pro",
+    "_postman_id": "a7f3c9d1-8b2e-4f10-9c44-recensepro2026",
+    "description": "Collection Postman officielle pour le TP API REST Recense Pro (BUCREP Cameroun). Contient les 10 scénarios de test du TP ainsi que les requêtes CRUD et recherches sur /api/v1/persons et /api/v1/localisations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Scénarios TP (Étape 8)",
+      "item": [
+        {
+          "name": "8.1 Recenser une 1re personne (Sud / Mvila / Nko'ovos) - 201",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCni\": \"112233445\",\n  \"nom\": \"Mballa\",\n  \"prenom\": \"Jean Pierre\",\n  \"dateNaissance\": \"1998-04-12\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"677112233\",\n  \"profession\": \"Enseignant\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 2,\n  \"localisation\": {\n    \"region\": \"Sud\",\n    \"departement\": \"Mvila\",\n    \"arrondissement\": \"Ebolowa 1er\",\n    \"quartier\": \"Nko'ovos\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "1. Recenser une 2e personne même localisation - 201",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCni\": \"112233446\",\n  \"nom\": \"Eyenga\",\n  \"prenom\": \"Marie Claire\",\n  \"dateNaissance\": \"1994-08-23\",\n  \"sexe\": \"FEMININ\",\n  \"telephone\": \"677223344\",\n  \"profession\": \"Infirmière\",\n  \"situationMatrimoniale\": \"CELIBATAIRE\",\n  \"nombreEnfants\": 1,\n  \"localisation\": {\n    \"region\": \"Sud\",\n    \"departement\": \"Mvila\",\n    \"arrondissement\": \"Ebolowa 1er\",\n    \"quartier\": \"Nko'ovos\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "2. Renvoyer la CNI 112233445 (doublon) - 409 Conflict",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCni\": \"112233445\",\n  \"nom\": \"Mballa\",\n  \"prenom\": \"Jean Pierre\",\n  \"dateNaissance\": \"1998-04-12\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"677112233\",\n  \"profession\": \"Enseignant\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 2,\n  \"localisation\": {\n    \"region\": \"Sud\",\n    \"departement\": \"Mvila\",\n    \"arrondissement\": \"Ebolowa 1er\",\n    \"quartier\": \"Nko'ovos\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "3. Validation invalide (téléphone et nom vide) - 400",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCni\": \"998877665\",\n  \"nom\": \"\",\n  \"prenom\": \"Paul\",\n  \"dateNaissance\": \"1990-01-10\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"22233\",\n  \"localisation\": {\n    \"region\": \"Centre\",\n    \"departement\": \"Mfoundi\",\n    \"arrondissement\": \"Yaoundé 1er\",\n    \"quartier\": \"Bastos\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "4. Enum invalide (sexe: HOMME) - 400",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCni\": \"998877665\",\n  \"nom\": \"Atangana\",\n  \"prenom\": \"Paul\",\n  \"dateNaissance\": \"1990-01-10\",\n  \"sexe\": \"HOMME\",\n  \"telephone\": \"699112233\",\n  \"localisation\": {\n    \"region\": \"Centre\",\n    \"departement\": \"Mfoundi\",\n    \"arrondissement\": \"Yaoundé 1er\",\n    \"quartier\": \"Bastos\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "5. Personne inexistante (id 999) - 404",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/persons/999", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "999"]}
+          }
+        },
+        {
+          "name": "6. Recherche par nom (?nom=mba) - 200",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/persons/search?nom=mba",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "persons", "search"],
+              "query": [{"key": "nom", "value": "mba"}]
+            }
+          }
+        },
+        {
+          "name": "7. Compter par région (sud) - 200",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/v1/persons/region/sud/count", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "region", "sud", "count"]}
+          }
+        },
+        {
+          "name": "8. Supprimer une localisation habitée (id 1) - 400",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}/api/v1/localisations/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "localisations", "1"]}
+          }
+        },
+        {
+          "name": "9. Modifier personne 1 (quartier Angalé) - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCni\": \"112233445\",\n  \"nom\": \"Mballa\",\n  \"prenom\": \"Jean Pierre\",\n  \"dateNaissance\": \"1998-04-12\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"677112233\",\n  \"profession\": \"Enseignant\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 2,\n  \"localisation\": {\n    \"region\": \"Sud\",\n    \"departement\": \"Mvila\",\n    \"arrondissement\": \"Ebolowa 1er\",\n    \"quartier\": \"Angalé\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/persons/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "1"]}
+          }
+        },
+        {
+          "name": "10. Supprimer personne 1 - 204",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}/api/v1/persons/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jeu de données Cameroun (Régions)",
+      "item": [
+        {
+          "name": "Centre - ATANGANA Paul",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"numeroCni\": \"223344551\",\n  \"nom\": \"Atangana\",\n  \"prenom\": \"Paul\",\n  \"dateNaissance\": \"1985-01-15\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"699112233\",\n  \"profession\": \"Ingénieur Informatique\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 3,\n  \"localisation\": {\n    \"region\": \"Centre\",\n    \"departement\": \"Mfoundi\",\n    \"arrondissement\": \"Yaoundé 1er\",\n    \"quartier\": \"Bastos\"\n  }\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "Littoral - DOUALA BELL Henri",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"numeroCni\": \"334455661\",\n  \"nom\": \"Douala Bell\",\n  \"prenom\": \"Henri\",\n  \"dateNaissance\": \"1979-11-05\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"691223344\",\n  \"profession\": \"Commerçant\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 4,\n  \"localisation\": {\n    \"region\": \"Littoral\",\n    \"departement\": \"Wouri\",\n    \"arrondissement\": \"Douala 1er\",\n    \"quartier\": \"Bonanjo\"\n  }\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "Ouest - FOTSO Nadine",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"numeroCni\": \"445566771\",\n  \"nom\": \"Fotso\",\n  \"prenom\": \"Nadine\",\n  \"dateNaissance\": \"1990-07-09\",\n  \"sexe\": \"FEMININ\",\n  \"telephone\": \"695667788\",\n  \"profession\": \"Pharmacienne\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 2,\n  \"localisation\": {\n    \"region\": \"Ouest\",\n    \"departement\": \"Mifi\",\n    \"arrondissement\": \"Bafoussam 1er\",\n    \"quartier\": \"Tamdja\"\n  }\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "Nord - BOUBA Amadou",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"numeroCni\": \"556677881\",\n  \"nom\": \"Bouba\",\n  \"prenom\": \"Amadou\",\n  \"dateNaissance\": \"1982-05-14\",\n  \"sexe\": \"MASCULIN\",\n  \"telephone\": \"696112200\",\n  \"profession\": \"Éleveur\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 5,\n  \"localisation\": {\n    \"region\": \"Nord\",\n    \"departement\": \"Bénoué\",\n    \"arrondissement\": \"Garoua 1er\",\n    \"quartier\": \"Marouaré\"\n  }\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        },
+        {
+          "name": "Extrême-Nord - AISSATOU Ibrahim",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"numeroCni\": \"667788991\",\n  \"nom\": \"Aissatou\",\n  \"prenom\": \"Ibrahim\",\n  \"dateNaissance\": \"1996-02-28\",\n  \"sexe\": \"FEMININ\",\n  \"telephone\": \"698445566\",\n  \"profession\": \"Couturière\",\n  \"situationMatrimoniale\": \"MARIE\",\n  \"nombreEnfants\": 2,\n  \"localisation\": {\n    \"region\": \"Extrême-Nord\",\n    \"departement\": \"Diamaré\",\n    \"arrondissement\": \"Maroua 1er\",\n    \"quartier\": \"Domayo\"\n  }\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Persons CRUD & Recherches",
+      "item": [
+        {
+          "name": "Lister toutes les personnes",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/persons", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons"]}}
+        },
+        {
+          "name": "Rechercher par CNI",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/persons/cni/112233445", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "cni", "112233445"]}}
+        },
+        {
+          "name": "Personnes d'une région",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/persons/region/Sud", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "region", "Sud"]}}
+        },
+        {
+          "name": "Personnes d'une localisation",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/persons/localisation/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "persons", "localisation", "1"]}}
+        }
+      ]
+    },
+    {
+      "name": "Localisations CRUD",
+      "item": [
+        {
+          "name": "Créer une localisation",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"region\": \"Centre\",\n  \"departement\": \"Mfoundi\",\n  \"arrondissement\": \"Yaoundé 2e\",\n  \"quartier\": \"Tsinga\"\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/localisations", "host": ["{{baseUrl}}"], "path": ["api", "v1", "localisations"]}
+          }
+        },
+        {
+          "name": "Lister toutes les localisations",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/localisations", "host": ["{{baseUrl}}"], "path": ["api", "v1", "localisations"]}}
+        },
+        {
+          "name": "Détail d'une localisation",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/localisations/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "localisations", "1"]}}
+        },
+        {
+          "name": "Localisations par région",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/v1/localisations/region/Sud", "host": ["{{baseUrl}}"], "path": ["api", "v1", "localisations", "region", "Sud"]}}
+        },
+        {
+          "name": "Modifier une localisation",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"region\": \"Sud\",\n  \"departement\": \"Mvila\",\n  \"arrondissement\": \"Ebolowa 1er\",\n  \"quartier\": \"Angalé\"\n}"},
+            "url": {"raw": "{{baseUrl}}/api/v1/localisations/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "localisations", "1"]}
+          }
+        }
+      ]
+    }
+  ]
+}
